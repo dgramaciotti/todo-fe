@@ -1,41 +1,35 @@
-# React-vite-spa-template
+# TODO-FE
 
-This repo is a template for quickly bootstraping new react apps using vite. Doens't include libs and providers for state (react query, redux, etc).
+Simple app to show how a react SPA can be structured in a CRUD context, in this case the classic TODO app.
+`localStorage` is used for the persistence layer.
 
-## Structure
+## Run
 
-- src/api
+1. nvm use
+2. npm install
+3. npm run dev
+4. go to `http://localhost:5173/app`
 
-Contains persistence layer calls (such as external api calls).
+## Tests
 
-- src/assets and /public
+run `npm run test:dev` to run tests on watch mode. `npm run test` runs tests once. If you uncomment these lines on `vitest.config.js`, you can also run tests in a more robust browser env:
 
-Application assets.
+```javascript
+// browser: {
+//     enabled: true,
+//     provider: 'playwright',
+//     instances: [{ browser: 'chromium' }],
+// },
+```
 
-- src/components
+## Project structure
 
-Application components. Preference in this project for the /feature/{component1} syntax when components are exclusive to a feature.
+This repo was based on this [template](https://github.com/dgramaciotti/react-vite-spa-template), which is a basic vite application, with no query or state provider.
 
-- src/hooks
+The project follows a simple structure with a clear division between theming, control and API layers. Hooks and providers give the interaction and side effects, api calls external dependencies (in this case localStorage) and components join things together.
 
-Application hooks.
+Interaction and state management is done with emphasis on reliability, as is the case with common web apps. Every state change call (updates, deletes, create) triggers a "refetch" of the elements, with no optimistic updates. Done for simplicity, with the idea that reliability and simplicity is key, and performance is dealt with when necessary.
 
-- src/layout
+## Improvements
 
-Shared layout components. ex. internal page.
-
-- src/models
-
-Share interfaces.
-
-- src/providers
-
-Providers
-
-- src/test
-
-Test utilities
-
-- src/utils
-
-Shared code that doesnt fit anywhere else. Ex. converting string to number.
+- Testing error scenarios
