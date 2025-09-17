@@ -2,6 +2,8 @@ import './App.css'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { Suspense, lazy } from 'react'
 import AppTheme from './providers/ThemeProvider'
+import InternalLayout from './layout/InternalLayout'
+import { TodoProvider } from './providers/TodoProvider'
 
 function App() {
     const HomePage = lazy(() => import('./pages/Home'))
@@ -12,7 +14,9 @@ function App() {
                 path: '/home',
                 element: (
                     <Suspense fallback={<div>Loading...</div>}>
-                        <HomePage />
+                        <InternalLayout>
+                            <HomePage />
+                        </InternalLayout>
                     </Suspense>
                 ),
             },
@@ -32,7 +36,9 @@ function App() {
 
     return (
         <AppTheme>
-            <RouterProvider router={router} />
+            <TodoProvider>
+                <RouterProvider router={router} />
+            </TodoProvider>
         </AppTheme>
     )
 }
