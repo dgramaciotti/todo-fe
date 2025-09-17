@@ -18,7 +18,9 @@ export const clickAndExpect = async (
     elementText: string
 ) => {
     await act(async () => {
-        const button = await screen.findByText(buttonText)
+        const button = await screen.getByRole('button', {
+            name: new RegExp(buttonText, 'i'),
+        })
         fireEvent.click(button)
     })
     await waitFor(async () => {

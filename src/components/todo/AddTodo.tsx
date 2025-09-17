@@ -58,9 +58,10 @@ function AddTodo() {
                 onClose={() => setOpen(false)}
                 open={open}
             >
-                <DialogTitle>Add todo</DialogTitle>
+                <DialogTitle>New todo</DialogTitle>
                 <DialogContent>
                     <TextField
+                        data-testid="add-todo"
                         sx={{ marginTop: '1rem' }}
                         label="Task name"
                         placeholder="Grab groceries"
@@ -72,7 +73,11 @@ function AddTodo() {
                     />
                 </DialogContent>
                 <DialogActions>
-                    <Button disabled={!formState.isValid} type="submit">
+                    <Button
+                        data-testid="create-button"
+                        disabled={!formState.isValid}
+                        type="submit"
+                    >
                         Create
                     </Button>
                     <Button onClick={() => setOpen(false)} variant="text">
